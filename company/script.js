@@ -95,13 +95,17 @@ const form=document.getElementById("postForm"),status=document.getElementById("p
 const rules={
   role:function(v){return v.trim().length>=3;},
   company:function(v){return v.trim().length>=2;},
+  type:function(v){return v==="job"||v==="internship";},
   location:function(v){return v.trim().length>=2;},
   package:function(v){return v.trim().length>=2;},
   skills:function(v){return v.trim().length>=2;}
 };
 function validateField(f){
-  const ok=rules[f.name](f.value);
-  f.closest(".form-group").classList.toggle("invalid",!ok);
+  const rule=rules[f.name];
+  if(!rule)return true;
+  const ok=rule(f.value);
+  const group=f.closest(".form-group");
+  if(group)group.classList.toggle("invalid",!ok);
   f.setAttribute("aria-invalid",!ok);
   return ok;
 }

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GLA University student portal: manage your profile, track applications, discover recommended openings and prepare for campus drives.">
+<title>GLA University - Student Portal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar" id="navbar" aria-label="Main">
+<a href="../home/index.html" class="logo">GLA<span>Placements</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="../home/index.html">Home</a></li>
+<li><a href="../company/index.html">Company</a></li>
+<li><a href="../placement/index.html">Placement</a></li>
+<li><a href="index.html" class="active">Student</a></li>
+<li><a href="../home/index.html#contact">Contact</a></li>
+</ul>
+<div class="nav-actions">
+<a href="../home/index.html#login" class="btn btn-outline btn-small">Login</a>
+<a href="../home/index.html#register" class="btn btn-small">Register</a>
+</div>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="hero-left">
+<h1>Welcome to your <span>student portal</span></h1>
+<p>Manage your profile, track every application and get recommended openings that match your skills, all in one place.</p>
+<div class="hero-actions">
+<a href="#profile" class="btn">Complete my profile</a>
+<a href="#recommended" class="btn btn-outline" style="border-color:#fff;color:#fff">Browse openings</a>
+</div>
+</div>
+<div class="signup-card">
+<div class="big" id="profilePercent">0%</div>
+<h3>Profile complete</h3>
+<p>Add your details to stand out to recruiters</p>
+<a href="#profile" class="btn">Edit profile</a>
+<a href="#tracker" class="btn btn-outline">My applications</a>
+</div>
+</div>
+</section>
+
+<section id="profile" class="block">
+<div class="wrap">
+<h2>My profile</h2>
+<p class="sub">Keep your details up to date so recruiters see the right information</p>
+<div class="profile-grid">
+<div class="profile-card">
+<div class="profile-head">
+<div class="avatar" id="avatar">ST</div>
+<h3 id="pfName">Your Name</h3>
+<p id="pfCourse">B.Tech CSE &middot; Semester 5</p>
+</div>
+<div class="profile-body">
+<div class="p-row"><span>Email</span><b id="pfEmail">you@college.edu</b></div>
+<div class="p-row"><span>Branch</span><b id="pfBranch">CSE</b></div>
+<div class="p-row"><span>CGPA</span><b id="pfCgpa">8.4</b></div>
+<div class="p-row"><span>Resume</span><b id="pfResume">Not uploaded</b></div>
+<div class="p-row"><span>Applications</span><b id="pfApps">0</b></div>
+<button class="btn" id="editBtn" type="button">Edit profile</button>
+</div>
+</div>
+<div>
+<div class="progress-box">
+<h3>Profile strength</h3>
+<p>Complete each section to improve your visibility to recruiters.</p>
+<div class="bar"><i id="profileBar"></i></div>
+<div class="progress-meta"><span id="profileHint">Add your details</span><span id="profileCount">0 / 5</span></div>
+<div class="skill-chips" id="skillChips"></div>
+</div>
+<form class="edit-form" id="profileForm" novalidate hidden>
+<h3>Edit details</h3>
+<div class="form-row">
+<div class="form-group"><label for="sName">Full name</label><input type="text" id="sName" name="name"></div>
+<div class="form-group"><label for="sEmail">Email</label><input type="email" id="sEmail" name="email"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label for="sCourse">Course</label>
+<select id="sCourse" name="course"><option value="B.Tech CSE">B.Tech CSE</option><option value="B.Tech IT">B.Tech IT</option><option value="BCA">BCA</option><option value="MBA">MBA</option><option value="B.Des">B.Des</option></select></div>
+<div class="form-group"><label for="sSem">Semester</label>
+<select id="sSem" name="sem"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label for="sCgpa">CGPA</label><input type="text" id="sCgpa" name="cgpa"></div>
+<div class="form-group"><label for="sResume">Resume status</label>
+<select id="sResume" name="resume"><option value="Not uploaded">Not uploaded</option><option value="Uploaded">Uploaded</option><option value="Reviewed">Reviewed</option></select></div>
+</div>
+<div class="form-group"><label for="sSkills">Skills (comma separated)</label><input type="text" id="sSkills" name="skills"></div>
+<button type="submit" class="btn" style="width:100%">Save profile</button>
+<p class="form-status" id="profileStatus" role="status"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tracker" class="block white">
+<div class="wrap">
+<h2>My applications</h2>
+<p class="sub">Track the status of every opening you applied to</p>
+<div class="tracker" id="tracker"></div>
+</div>
+</section>
+
+<section id="recommended" class="block">
+<div class="wrap">
+<h2>Recommended for you</h2>
+<p class="sub">Openings picked from your skills and branch</p>
+<div class="job-grid" id="recGrid"></div>
+</div>
+</section>
+
+<section class="block white">
+<div class="wrap">
+<h2>Upcoming events</h2>
+<p class="sub">Workshops and drives to help you prepare</p>
+<div class="event-list">
+<div class="event"><div class="when">05 DEC &middot; 3:00 PM</div><h4>Resume Workshop</h4><p>Build a fresher-friendly resume with the placement cell.</p></div>
+<div class="event"><div class="when">07 DEC &middot; 10:00 AM</div><h4>Mock Interview</h4><p>Practice with seniors and alumni from your branch.</p></div>
+<div class="event"><div class="when">08 DEC &middot; 9:30 AM</div><h4>TechNova Drive</h4><p>Junior Web Developer &middot; Noida &middot; Register before 6 Dec.</p></div>
+<div class="event"><div class="when">12 DEC &middot; 11:00 AM</div><h4>Aptitude Test</h4><p>Practice quantitative and logical reasoning rounds.</p></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap">
+<h2>Resources</h2>
+<p class="sub">Quick links to help you prepare</p>
+<div class="res-grid">
+<a class="res" href="../home/index.html#opportunities"><span class="ico">&#128188;</span><h4>Job openings</h4><p>Browse all fresher jobs and internships.</p></a>
+<a class="res" href="../placement/index.html#drives"><span class="ico">&#128197;</span><h4>Campus drives</h4><p>See the placement calendar and register.</p></a>
+<a class="res" href="../placement/index.html#report"><span class="ico">&#128202;</span><h4>Placement report</h4><p>Review statistics and top recruiters.</p></a>
+<a class="res" href="../company/index.html"><span class="ico">&#127970;</span><h4>Companies</h4><p>Explore recruiters hiring from campus.</p></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="footer-cols">
+<div><h4>For students</h4><a href="#profile">My profile</a><a href="#tracker">My applications</a><a href="../home/index.html#opportunities">Fresher jobs</a></div>
+<div><h4>For recruiters</h4><a href="../company/index.html">Recruiters</a><a href="../company/index.html#post">Post an opening</a><a href="../placement/index.html#contact">Contact the cell</a></div>
+<div><h4>Quick links</h4><a href="../home/index.html">Home</a><a href="../company/index.html">Company</a><a href="../placement/index.html">Placement</a></div>
+<div><h4>About</h4><a href="../placement/index.html#contact">Contact us</a><a href="../home/index.html">GLA University</a></div>
+</div>
+<p class="copy">&copy; <span id="year">2026</span> GLA University Placement &amp; Career Management System</p>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">&uarr;</button>
+
+<script src="script.js"></script>
+</body>
+</html>

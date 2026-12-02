@@ -23,7 +23,12 @@ topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smoo
 
 // ---------- Local storage "database" (this browser only) ----------
 const USERS_KEY="placementUsers";
+const SESSION_KEY="placementSession";
+const OPENINGS_KEY="placementOpenings";
 let memoryUsers=[];
+function saveSession(user){
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify(user));}catch(e){}
+}
 function getUsers(){
   try{return JSON.parse(localStorage.getItem(USERS_KEY))||[];}catch(e){return memoryUsers;}
 }
@@ -134,7 +139,7 @@ form.addEventListener("submit",async function(e){
   const btn=form.querySelector("button[type='submit']");
   btn.disabled=true;
   const r=await registerUser(data);
-  if(r.ok){form.reset();loadStats();showWelcome(data.name,data.role,false);}
+  if(r.ok){saveSession({name:data.name,email:data.email,role:data.role});form.reset();loadStats();showWelcome(data.name,data.role,false);}
   else{formStatus.style.color="#c0392b";formStatus.textContent=r.message;}
   btn.disabled=false;
 });
@@ -183,6 +188,19 @@ const tagWords={engineering:"engineering developer",data:"data analytics",cyber:
 
 const jobGrid=document.getElementById("jobGrid");
 let activeType="job",activeTag="all",keyword="",place="";
+
+// pull in openings posted from the Company page so data is shared across pages
+function mergePostedOpenings(){
+  let posted=[];
+  try{posted=JSON.parse(localStorage.getItem(OPENINGS_KEY))||[];}catch(e){posted=[];}
+  posted.forEach(function(o){
+    if(o.status==="closed")return;
+    const exists=openings.some(function(x){return x.title===o.role&&x.company===o.company;});
+    if(!exists){
+      openings.push({type:o.type,title:o.role,company:o.company,location:o.location,pay:o.package,tags:[],skills:o.skills});
+    }
+  });
+}
 
 function renderOpenings(){
   const list=openings.filter(function(o){
@@ -265,6 +283,8 @@ openings.slice(0,4).forEach(function(o){
   a.textContent=o.title;b.textContent=o.company;
   li.appendChild(a);li.appendChild(b);latest.appendChild(li);
 });
+mergePostedOpenings();
+document.getElementById("openCount").textContent=openings.length+"+";
 renderOpenings();
 
 // ---------- Login / Register views ----------
@@ -303,7 +323,7 @@ loginForm.addEventListener("submit",async function(e){
   const btn=loginForm.querySelector("button[type='submit']");
   btn.disabled=true;
   const r=await loginUser(loginEmail.value,loginPassword.value);
-  if(r.ok){loginForm.reset();showWelcome(r.name,r.role,true);}
+  if(r.ok){saveSession({name:r.name,email:loginEmail.value.trim().toLowerCase(),role:r.role});loginForm.reset();showWelcome(r.name,r.role,true);}
   else{loginStatus.style.color="#c0392b";loginStatus.textContent=r.message;}
   btn.disabled=false;
 });
